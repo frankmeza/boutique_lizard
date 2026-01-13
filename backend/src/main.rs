@@ -34,15 +34,18 @@ fn create_router(pool: DbPool) -> Router {
         .hoop(InjectPool(pool))
         .push(Router::with_path("health").get(health_check))
         .push(
-            Router::with_path("api/v1/users")
-                .get(handlers::list_users)
-                .post(handlers::create_user)
-        )
-        .push(
-            Router::with_path("api/v1/users/<id>")
-                .get(handlers::get_user)
-                .put(handlers::update_user)
-                .delete(handlers::delete_user)
+            Router::with_path("api/v1")
+                .push(
+                    Router::with_path("users")
+                        .get(handlers::list_users)
+                        .post(handlers::create_user)
+                )
+                .push(
+                    Router::with_path("users/{id}")
+                        .get(handlers::get_user)
+                        .put(handlers::update_user)
+                        .delete(handlers::delete_user)
+                )
         )
 }
 
